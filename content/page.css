@@ -1,0 +1,47 @@
+/* page CSS: only what sits inside a visual and the kit lacks */
+
+/* the two dealt CSS grounds (backgrounds.css) bring the older band spacing: a centred grid of 88svh / 76svh with
+   their own padding. On this page every section keeps the layout-v4 box instead (system.css: one screen, --padt
+   above, the h2 top-aligned), so the ground only paints. */
+main > section.section:is(.bg-band, .bg-dots):not(.hero) { padding-block: var(--padt) calc(var(--padb) + var(--bar)); min-height: 0; display: block; }
+@media (min-width: 640px) and (max-width: 1279px) {
+  main > section.section:is(.bg-band, .bg-dots):not(.hero) { min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+}
+@media (max-width: 639px) {
+  main > section.section:is(.bg-band, .bg-dots):not(.hero) { min-height: calc(var(--hm, var(--h, 1)) * 100lvh); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
+}
+
+/* hero: the one muted proof line under the buttons */
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+
+/* hero art: the window takes the piece's width; its content keeps --ly-cut-room clear at the right, so the
+   frame cuts empty margin after the vote column, never the chips */
+.hero__art > .ly-piece--main > .ui-win { width: 100%; }
+.hero__art > .ly-piece--main .ui-win__main { padding-right: var(--ly-cut-room); }
+
+/* hero art: the small card over the window's lower left, the three votes and the result */
+.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.fd-note { background: #fff; color: #0f172a; border-radius: 8px; padding: 14px 16px; font: 400 13px/1.4 var(--font-text);
+           box-shadow: 0 0 0 1px rgb(15 23 42 / .08), 0 18px 44px -20px rgb(15 23 42 / .45); }
+.fd-note__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 6px; font-size: 14px; }
+.fd-note__head b { font-weight: 500; }
+.fd-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; background: #fde8e8; color: #a61b1b; font-weight: 500; white-space: nowrap; }
+.fd-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.fd-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; color: #334155; border-top: 1px solid rgb(15 23 42 / .07); }
+.fd-note__line b { font-weight: 500; color: #0f172a; }
+.fd-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #fde8e8; color: #a61b1b; font-style: normal; font-size: 13px; font-weight: 500; }
+.fd-note__line i.no { background: #eef2f6; color: #475569; }
+@media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+
+/* the dashboard: the client's screenshot from its top left corner, its foot faded into the section */
+.fd-shot { margin-top: var(--s-7); }
+.fd-shot > .frame__img { object-position: left top; }
+.fd-shot::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; z-index: 1; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+
+/* the stack: the hub diagram takes the frame under the heading */
+.fd-stack { margin-top: var(--s-7); padding: 0; }
+.fd-stack > .dg { width: 100%; height: 100%; }
+
+/* close-word: the name (14 letters) set by hand per breakpoint so it runs line to line */
+.close__word { font-size: clamp(40px, 11.4vw, 164px); }
+@media (max-width: 639px) { .close__word { font-size: clamp(32px, 10.6vw, 64px); } }
