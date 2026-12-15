@@ -15,11 +15,50 @@ Sitio estático de portfolio para [FraudDetector](https://github.com/LorenGrz/Fr
 
 ## Stack
 
-- package.json (npm) - scripts: build,dev,lint,start
+- Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript. npm, Node 22 (as in `.github/workflows/deploy.yml`).
+- No Tailwind: the style system is the taste kit (`public/assets/`), see "Design" below and ADR 0002.
+- `basePath` is `/landing-frauddetector` only under GitHub Actions (`next.config.js` and `lib/site.ts`); locally the site runs at `/`.
 
 ## Commands
 
-- `package.json (npm) - scripts: build,dev,lint,start`
+- `npm run dev`: local server on http://localhost:3000.
+- `npm run build`: static export to `out/` (the deploy workflow runs `npm ci` and this on every push to `master`).
+
+## Design
+
+Redesigned with the `design-taste-frontend` skill (taste 2.5.1), kind `software`. Where things are:
+
+- `content/header.html`, `content/main.html`, `content/footer.html`: the page's markup, rendered by `app/page.tsx` as
+  opaque blocks (`dangerouslySetInnerHTML`, ADR 0002). `{{base}}` in them becomes the `basePath`. Copy and layout
+  changes go here, not in TSX.
+- `content/page.css`: the page's own CSS (inlined in `<head>` by `app/layout.tsx`).
+- `app/layout.tsx`: the head in the starter's order: Geist, the kit stylesheets, the brand tokens (`:root`), the
+  hero entrance script, then the kit scripts at the end of body.
+- `public/assets/`: exact copies of the kit's files (never edit them; recopy from the skill to update) plus
+  `icons/` (fetched with `icons.mjs scan`, credits in `icons-credits.json`).
+
+The deal: hero `collage` (the client list with each model's vote, gradient-mesh effect behind it), nav `nav-mega`,
+sections `#dashboard` (band ground, the real screenshot), `#consenso` (lanes diagram), `#etiquetas` (the
+word-highlight moment), `#stack` (dark band, hub diagram), `#preguntas` (dots ground, FAQ), close `close-word` with
+`footer-dark`. Brand: the shield_person logo in `#ef4444`, ground `#f1f5f9`, ink `#0f172a`, Geist, sharp radius,
+pill buttons. Never violet in the page's own design. Voice: technical-dry, rioplatense Spanish (vos). Facts only from
+the FraudDetector project: no invented metrics, customers or quotes.
+
+### Rerun the taste gate
+
+`<skill>` is the `design-taste-frontend` skill folder. Node 22. `.taste-skill/` (gate state, Chrome profiles,
+waivers) and `shots/` are local and git-ignored.
+
+```bash
+npm run build
+node <skill>/scripts/gate.mjs --start out/index.html --root out --kind software --category "detección de fraude bancario" --primary "Probar la app"   # once, arms the gate
+npm run build && node <skill>/scripts/gate.mjs out/index.html                                  # each round, until GATE: PASS
+```
+
+The other checks, on the built export: `copy-lint.mjs out/index.html --kind software`,
+`consistency.mjs out/index.html --root out ...`, `assets/layout/check.mjs --url out/index.html --root out ...`,
+`shoot.mjs`, `perf.mjs` (flags in the skill's SKILL.md, section 4 step 6). A false FAIL goes to
+`.taste-skill/waivers.json` with its reason.
 
 ## Workflow contract
 

@@ -6,7 +6,8 @@ Sitio estático de portfolio para [FraudDetector](https://github.com/LorenGrz/Fr
 
 ## Stack
 
-- package.json (npm) - scripts: build,dev,lint,start
+- Next.js 16 static export, React 19, TypeScript, npm, Node 22. No Tailwind.
+- Design: taste kit (`public/assets/`), page markup in `content/*.html` rendered as opaque blocks (ADR 0002). Details and the gate rerun in AGENTS.md "Design".
 
 ## Commands
 
@@ -17,4 +18,4 @@ See AGENTS.md for detected commands.
 - Owner: LorenGrz
 - Base branch: `master`. Single branch flow on `master`. See "Workflow contract" in AGENTS.md for the full picture and what's actually enforced.
 
-Last validated: 2026-10-10
+Last validated: 2026-12-15
