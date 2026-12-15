@@ -32,6 +32,8 @@ main > section.section:is(.bg-band, .bg-dots):not(.hero) { padding-block: var(--
 .fd-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #fde8e8; color: #a61b1b; font-style: normal; font-size: 13px; font-weight: 500; }
 .fd-note__line i.no { background: #eef2f6; color: #475569; }
 @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+/* a phone's art shows three rows: the rest is not drawn, so no row sits clipped under the frame's edge */
+@media (max-width: 639px) { .hero__art .ui-win__row:nth-child(n+4) { display: none; } }
 
 /* the dashboard: the client's screenshot from its top left corner, its foot faded into the section */
 .fd-shot { margin-top: var(--s-7); }
@@ -45,3 +47,14 @@ main > section.section:is(.bg-band, .bg-dots):not(.hero) { padding-block: var(--
 /* close-word: the name (14 letters) set by hand per breakpoint so it runs line to line */
 .close__word { font-size: clamp(40px, 11.4vw, 164px); }
 @media (max-width: 639px) { .close__word { font-size: clamp(32px, 10.6vw, 64px); } }
+/* the name fits the line, so only its width is clipped: Geist's line box is taller than the kit's .86 line height */
+.close__word { overflow-x: clip; overflow-y: visible; }
+
+/* the questions: the grid takes the screen under the head and the answers spread down to its foot, so the section
+   ends where its screen does and the gap to the footer matches the others */
+#preguntas > .wrap > .grid { flex: 1 1 auto; }
+@media (min-width: 640px) { #preguntas .faq { display: flex; flex-direction: column; justify-content: space-between; height: 100%; } }
+
+/* under 360px the logo, the main button and the menu button do not fit one bar: the button waits in the sheet
+   (the hero shows it right under the bar) */
+@media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }

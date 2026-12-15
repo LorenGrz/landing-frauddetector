@@ -69,13 +69,12 @@
   <div class="wrap">
     <div class="grid grid--top">
       <div class="span-5 stack-5">
-        <h2 id="consenso-h">Tres modelos votan cada cliente</h2>
-        <p class="t-lead">Isolation Forest, Local Outlier Factor y K-Means analizan el mismo cliente en paralelo, cada uno con su propia idea de lo normal.</p>
+        <h2 id="consenso-h">Isolation Forest, LOF y K-Means votan cada cliente</h2>
+        <p class="t-lead">Los tres analizan el mismo cliente en paralelo, cada uno con su propia idea de lo normal.</p>
         <p class="t-lead">Un caso se marca sospechoso solo si al menos dos de los tres coinciden. Un modelo solo no alcanza para marcarlo.</p>
-        <p><a class="link" href="https://github.com/LorenGrz/FraudDetector">Ver el código</a></p>
       </div>
       <div class="frame frame--split span-6 start-7">
-        <div class="dg" data-diagram><script type="application/json">{"layout":"lanes","curve":"curve","alt":"Un cliente pasa por Isolation Forest, LOF y K-Means en paralelo; dos de los tres lo marcan y queda sospechoso.","input":{"label":"Cliente 1042","icon":"ui:user"},"core":{"label":"Análisis","icon":"ui:cpu"},"lanes":[{"label":"Isolation Forest","icon":"si:scikitlearn","meta":"Lo marca","done":true},{"label":"LOF","icon":"si:scikitlearn","meta":"Lo marca","done":true},{"label":"K-Means","icon":"si:scikitlearn","meta":"No lo marca"}],"output":{"label":"Sospechoso","icon":"ui:shield-alert","meta":"2 de 3","done":true}}</script></div>
+        <div class="dg" data-diagram><script type="application/json">{"layout":"lanes","curve":"curve","alt":"Un cliente pasa por Isolation Forest, Local Outlier Factor (LOF) y K-Means en paralelo; dos de los tres lo marcan y queda sospechoso.","input":{"label":"Cliente 1042","icon":"ui:user"},"core":{"label":"Análisis","icon":"ui:cpu"},"lanes":[{"label":"Isolation Forest","icon":"si:scikitlearn","meta":"Lo marca","done":true},{"label":"LOF","icon":"si:scikitlearn","meta":"Lo marca","done":true},{"label":"K-Means","icon":"si:scikitlearn","meta":"No lo marca"}],"output":{"label":"Sospechoso","icon":"ui:shield-alert","meta":"2 de 3","done":true}}</script></div>
       </div>
     </div>
   </div>
@@ -110,7 +109,7 @@
       </div>
       <div class="faq span-6 start-7">
         <div class="faq__item"><h3>¿Hace falta tener fraudes confirmados?</h3><p>No. Los tres modelos son no supervisados: marcan lo que se aleja de la norma.</p></div>
-        <div class="faq__item"><h3>¿Con qué datos trabaja?</h3><p>Un dataset público de Kaggle: ~4.500 clientes y ~100.000 transacciones de un banco nigeriano, procesados y normalizados.</p></div>
+        <div class="faq__item"><h3>¿Con qué datos bancarios trabaja?</h3><p>Un dataset público de Kaggle: ~4.500 clientes y ~100.000 transacciones de un banco nigeriano, procesados y normalizados.</p></div>
         <div class="faq__item"><h3>¿Qué tan rápido responde la API?</h3><p>110–150 ms por análisis de cliente y 40–60 ms por transacción, con Swagger UI en /docs.</p></div>
         <div class="faq__item"><h3>¿Dónde corre la detección?</h3><p>En el servidor, en Python. El frontend, en JavaScript sin framework, solo consume la API.</p></div>
         <div class="faq__item"><h3>¿Es un producto comercial?</h3><p>No. Es un proyecto de portfolio de Lorenzo Graizzaro.</p></div>
