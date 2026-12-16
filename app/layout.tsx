@@ -68,6 +68,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        {/* The kit adds a pause button to every looping card and diagram; Loren asked for none. */}
+        <style>{'.loop-pause{display:none!important}'}</style>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
