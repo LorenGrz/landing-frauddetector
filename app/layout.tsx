@@ -80,8 +80,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <link key={file} rel="stylesheet" href={asset(file)} />
         ))}
         <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
-        <link rel="stylesheet" href={asset('ui/base.css')} />
-        <link rel="stylesheet" href={asset('ui/window/fragment.css')} />
         <link rel="stylesheet" href={asset('diagrams/diagram.css')} />
         <script dangerouslySetInnerHTML={{ __html: ENTER }} />
         <script src={asset('backgrounds/backgrounds.js')} />

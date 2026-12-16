@@ -37,12 +37,23 @@ Redesigned with the `design-taste-frontend` skill (taste 2.5.1), kind `software`
 - `public/assets/`: exact copies of the kit's files (never edit them; recopy from the skill to update) plus
   `icons/` (fetched with `icons.mjs scan`, credits in `icons-credits.json`).
 
-The deal: hero `collage` (the client list with each model's vote, gradient-mesh effect behind it), nav `nav-mega`,
-sections `#dashboard` (band ground, the real screenshot), `#consenso` (lanes diagram), `#etiquetas` (the
-word-highlight moment), `#stack` (dark band, hub diagram), `#preguntas` (dots ground, FAQ), close `close-word` with
-`footer-dark`. Brand: the shield_person logo in `#ef4444`, ground `#f1f5f9`, ink `#0f172a`, Geist, sharp radius,
+The deal: hero `collage` (the real report screenshot, gradient-mesh effect behind it), nav `nav-mega`,
+sections `#dashboard` (band ground, the real screenshot), `#consenso` (lanes diagram of the 2-of-3 rule),
+`#etiquetas` (the word-highlight moment), `#stack` (dark band, hub diagram of the real stack), `#preguntas` (dots
+ground, FAQ), close `close-word` with `footer-dark`. Brand: the shield_person logo in `#ef4444`, ground `#f1f5f9`, ink `#0f172a`, Geist, sharp radius,
 pill buttons. Never violet in the page's own design. Voice: technical-dry, rioplatense Spanish (vos). Facts only from
 the FraudDetector project: no invented metrics, customers or quotes.
+
+Only the real app on the page: no HTML mocks of its UI (the taste kit's `data-ui` fragments), no numbers the code does
+not back. The app's README metrics (~4.500 clients, ~100.000 transactions, ~35% fewer false positives, 110-150 ms)
+disagree with its code and its live API, so the page uses the code's numbers (8.819 clients, 173.242 transactions in
+`backend/data`, same as `/estadisticas` live). Screenshots, all captured with puppeteer-core from the live app
+(https://lorengrz.github.io/FraudDetector/) on 2026-12-16:
+
+- `public/reportes.webp`: hero, the suspicious-clients report (`reportes.html`), 1100x820 at DPR 2.
+- `public/dashboard.png`: `#dashboard` and the nav menu card, the dashboard (`index.html`) with the ML analysis done,
+  1440x900.
+- `public/share.jpg`: the share image, the dashboard at 1200x630.
 
 ### Rerun the taste gate
 
