@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The app's light pages (slate ground, navy ink, red accent), named the way the taste motion layer
+   reads its tokens: --bg, --ink, --action, --card, --line-strong. */
+:root {
+  --bg: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #dc2626;
+  --action: #dc2626;
+  --action-ink: #ffffff;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --line-strong: #94a3b8;
+  --r-lg: 24px;
+  --s-2: 0.5rem;
+}
+
+/* The app's navy sidebar, for the closing screen. */
+.ground-barra {
+  --bg: #0f172a;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #ef4444;
+  --card: #334155;
+  --line: #334155;
+  --line-strong: #475569;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* One section per screen (taste layout): every section is --h screens tall (--hm on a phone,
+   where stacking makes it taller) and grows rather than overlap. One container with equal edges:
+   24px on a phone, 48px on a tablet, 96px from 1280px. */
+:root {
+  --gut: 24px;
+  --padt: 72px;
+  --padb: 48px;
+}
+@media (min-width: 768px) {
+  :root {
+    --gut: 48px;
+    --padt: 88px;
+    --padb: 88px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gut: 96px;
+  }
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--gut), 1248px);
+  margin-inline: auto;
+}
+.section {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--hm, var(--h, 1)) * 100svh);
+  padding: var(--padt) 0 var(--padb);
+}
+@media (min-width: 1024px) {
+  .section {
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
+
+/* Buttons take the app's own look: a red fill, or a quiet outline. Their hover, press and
+   transitions come from the motion layer (assets/motion/motion.css), never from here. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    padding: 0 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn--primary {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  .btn--secondary {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .skip-link {
+    position: absolute;
+    left: 0;
+    top: 0.75rem;
+    z-index: 50;
+    transform: translateY(-200%);
+    border-radius: 0.75rem;
+    background: var(--action);
+    padding: 0.75rem 1rem;
+    color: var(--action-ink);
+    font-weight: 600;
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+}
