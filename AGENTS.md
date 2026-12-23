@@ -15,9 +15,10 @@ Sitio estático de portfolio para [FraudDetector](https://github.com/LorenGrz/Fr
 
 ## Stack
 
-- Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript. npm, Node 22 (as in `.github/workflows/deploy.yml`).
-- No Tailwind: the style system is the taste kit (`public/assets/`), see "Design" below and ADR 0002.
-- `basePath` is `/landing-frauddetector` only under GitHub Actions (`next.config.js` and `lib/site.ts`); locally the site runs at `/`.
+- Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript, Tailwind CSS 3 (`tailwind.config.ts`,
+  `postcss.config.js`). npm, Node 22 (as in `.github/workflows/deploy.yml`).
+- `basePath` is `/landing-frauddetector` only under GitHub Actions (`next.config.js`, with `env: { GITHUB_ACTIONS }`);
+  `lib/base.ts` exports the same prefix as `BASE` for every file under `public/`. Locally the site runs at `/`.
 
 ## Commands
 
@@ -26,50 +27,34 @@ Sitio estático de portfolio para [FraudDetector](https://github.com/LorenGrz/Fr
 
 ## Design
 
-Redesigned with the `design-taste-frontend` skill (taste 2.5.1), kind `software`. Where things are:
+Since 2026-12-22 the page follows the mold of the AnotadorTruco landing (`landing-anotadortruco`), at Loren's request
+("como la de truco, así bien sencilla"), and shorter than that mold: hero, 3 steps, 4 features and the close.
+No diagrams, stack, model metrics explained technically, FAQ, effects or moments.
 
-- `content/header.html`, `content/main.html`, `content/footer.html`: the page's markup, rendered by `app/page.tsx` as
-  opaque blocks (`dangerouslySetInnerHTML`, ADR 0002). `{{base}}` in them becomes the `basePath`. Copy and layout
-  changes go here, not in TSX.
-- `content/page.css`: the page's own CSS (inlined in `<head>` by `app/layout.tsx`).
-- `app/layout.tsx`: the head in the starter's order: Geist, the kit stylesheets, the brand tokens (`:root`), the
-  hero entrance script, then the kit scripts at the end of body.
-- `public/assets/`: exact copies of the kit's files (never edit them; recopy from the skill to update) plus
-  `icons/` (fetched with `icons.mjs scan`, credits in `icons-credits.json`).
+- `app/page.tsx`: the whole page. Header (the app's icon, the name, "Probar la app"); hero (`data-enter`, the
+  dashboard screenshot); `#como-funciona` "Una revisión en 3 pasos" (text only: there are just two screenshots);
+  `#funciones` "Lo que trae Fraud Detector" (4 cards and the report screenshot); the close and the footer in one
+  navy screen (`.ground-barra`), with "Probar la app", "Ver el código" and "Ver el portfolio".
+- `app/globals.css`: the motion layer's tokens (`--bg`, `--ink`, `--action`, ...), `.wrap`, one-screen `.section`
+  with `--h`/`--hm`, `.btn`. `tailwind.config.ts`: the app's palette (slate `#f1f5f9`, navy `#0f172a`, reds
+  `#ef4444`/`#dc2626`) and its type, the system stack `'Segoe UI', system-ui` (no web font).
+- `app/layout.tsx`: metadata, `motion.css` and the `ENTER` script; `components/KitMotion.tsx` loads `motion.js`
+  after hydration. `public/assets/motion/` holds exact copies of the taste kit's motion layer (never edit them);
+  nothing else of the kit is used.
+- `components/Shot.tsx`: a real screenshot in a plain window frame.
 
-The deal: hero `collage` (the real report screenshot, gradient-mesh effect behind it), nav `nav-mega`,
-sections `#dashboard` (band ground, the real screenshot), `#consenso` (lanes diagram of the 2-of-3 rule),
-`#etiquetas` (the word-highlight moment), `#stack` (dark band, hub diagram of the real stack), `#preguntas` (dots
-ground, FAQ), close `close-word` with `footer-dark`. Brand: the shield_person logo in `#ef4444`, ground `#f1f5f9`, ink `#0f172a`, Geist, sharp radius,
-pill buttons. Never violet in the page's own design. Voice: technical-dry, rioplatense Spanish (vos). Facts only from
-the FraudDetector project: no invented metrics, customers or quotes.
-
-Only the real app on the page: no HTML mocks of its UI (the taste kit's `data-ui` fragments), no numbers the code does
-not back. The app's README metrics (~4.500 clients, ~100.000 transactions, ~35% fewer false positives, 110-150 ms)
-disagree with its code and its live API, so the page uses the code's numbers (8.819 clients, 173.242 transactions in
-`backend/data`, same as `/estadisticas` live). Screenshots, all captured with puppeteer-core from the live app
+Only the real app on the page: no HTML mocks of its UI, no numbers the code does not back. Facts come from the
+FraudDetector repo: totals in `frontend/mock/manifest.json` and `estadisticas_rapidas.json` (8.819 clients,
+173.242 transactions, 50 ATMs), the 351 suspicious clients in `frontend/mock/clientes_sospechosos.json`, the
+2-of-3 rule and the reasons in `backend/endpoints/anomalias_clientes.py`, the search boxes in
+`frontend/*.html`. The app's README metrics (~35% fewer false positives, 110-150 ms) are not backed by the code,
+so the page does not use them. Screenshots, all captured with puppeteer-core from the live app
 (https://lorengrz.github.io/FraudDetector/) on 2026-12-16:
 
-- `public/reportes.webp`: hero, the suspicious-clients report (`reportes.html`), 1100x820 at DPR 2.
-- `public/dashboard.png`: `#dashboard` and the nav menu card, the dashboard (`index.html`) with the ML analysis done,
-  1440x900.
+- `public/dashboard.png`: hero, the dashboard (`index.html`) with the ML analysis done, 1440x900.
+- `public/reportes.webp`: `#funciones`, the suspicious-clients report (`reportes.html`), 1100x820 at DPR 2.
 - `public/share.jpg`: the share image, the dashboard at 1200x630.
-
-### Rerun the taste gate
-
-`<skill>` is the `design-taste-frontend` skill folder. Node 22. `.taste-skill/` (gate state, Chrome profiles,
-waivers) and `shots/` are local and git-ignored.
-
-```bash
-npm run build
-node <skill>/scripts/gate.mjs --start out/index.html --root out --kind software --category "detección de fraude bancario" --primary "Probar la app"   # once, arms the gate
-npm run build && node <skill>/scripts/gate.mjs out/index.html                                  # each round, until GATE: PASS
-```
-
-The other checks, on the built export: `copy-lint.mjs out/index.html --kind software`,
-`consistency.mjs out/index.html --root out ...`, `assets/layout/check.mjs --url out/index.html --root out ...`,
-`shoot.mjs`, `perf.mjs` (flags in the skill's SKILL.md, section 4 step 6). A false FAIL goes to
-`.taste-skill/waivers.json` with its reason.
+- `public/favicon.svg`: the app's own icon (`frontend/favicon.svg`), also the logo in the header and the close.
 
 ## Workflow contract
 

@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted
+Superseded (2026-12-22): the page is now plain React and Tailwind in `app/page.tsx`, on the AnotadorTruco
+landing's mold, and `content/` is gone. See AGENTS.md "Design".
 
 ## Date
 
