@@ -1,100 +1,56 @@
 import type { Metadata, Viewport } from 'next';
-import { basePath, readContent } from '../lib/site';
+import { KitMotion } from '@/components/KitMotion';
+import { BASE, SITE_URL } from '@/lib/base';
+import './globals.css';
 
-const asset = (path: string) => `${basePath}/assets/${path}`;
+// The app's own type is the system stack ('Segoe UI', system-ui), so there is no web font to load:
+// tailwind.config.ts sets it as the sans family.
+
+const title = 'Fraud Detector: detección de fraude bancario';
+const description =
+  'Tres modelos revisan a cada cliente de un banco y lo marcan sospechoso cuando al menos dos coinciden. Dashboard y reporte de sospechosos en el navegador.';
+const shareImage = `${SITE_URL}share.jpg`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://lorengrz.github.io'),
-  title: 'Fraud Detector: detección de fraude bancario sin datos etiquetados',
-  description:
-    'Tres modelos de ML no supervisado revisan cada cliente y lo marcan sospechoso solo cuando dos coinciden. Dashboard con Plotly y API en FastAPI.',
+  title,
+  description,
+  icons: { icon: { url: `${BASE}/favicon.svg`, type: 'image/svg+xml' } },
   openGraph: {
-    title: 'Fraud Detector: detección de fraude bancario sin datos etiquetados',
-    description: 'Tres modelos de ML no supervisado revisan cada cliente y lo marcan sospechoso solo cuando dos coinciden.',
+    title,
+    description,
     type: 'website',
-    images: ['/landing-frauddetector/share.jpg'],
+    locale: 'es_AR',
+    url: SITE_URL,
+    images: [{ url: shareImage, width: 1200, height: 630, alt: 'El dashboard de Fraud Detector.' }],
   },
-  twitter: { card: 'summary_large_image' },
-  icons: { icon: { url: `${basePath}/favicon.svg`, type: 'image/svg+xml' } },
-  other: { 'site-kind': 'software', 'page-type': 'software' },
+  twitter: { card: 'summary_large_image', title, description, images: [shareImage] },
+  other: { 'page-type': 'software', 'site-kind': 'software' },
 };
 
 export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  viewportFit: 'cover',
   themeColor: '#f1f5f9',
 };
 
-// The :root block exactly as `start.mjs brand` printed it for the client's colours (pairing geist).
-const ROOT_TOKENS = `:root {
-  --p-bg: #f1f5f9; --p-surface: #ffffff; --p-ink: #0f172a; --p-muted: #5c6c83;
-  --p-accent: #ef4444; --p-accent-ink: #111111; --p-action: #ef4444; --p-action-ink: #111111;
-  --p-inv-bg: #0f172a; --p-inv-surface: #1b2437; --p-inv-ink: #f1f5f9; --p-inv-muted: #9298a4;
-  --p-inv-accent: #ef4444; --p-inv-accent-ink: #111111; --p-inv-action: #ef4444; --p-inv-action-ink: #111111;
-  --font-display: "Geist", system-ui, sans-serif;
-  --font-text: "Geist", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-}`;
-
-// The hero's words wait for motion.js instead of flashing (the 700ms mark shows them if it is late);
-// the moments' guard does the same for the dealt moment.
+// The hero's words wait for motion.js instead of flashing (taste motion layer, hero entrance).
 const ENTER =
   "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)";
-const MOMENTS =
-  "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
-
-const STYLESHEETS = [
-  'system.css',
-  'ui/cards.css',
-  'motion/motion.css',
-  'backgrounds/backgrounds.css',
-  'layout/layout.css',
-  'icons/icon.css',
-];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="es"
       data-type="software"
-      data-radius="sharp"
-      data-ground="sand"
-      data-buttons="pill"
       data-motion=""
+      // the head script and motion.js add classes to <html> before React hydrates
       suppressHydrationWarning
     >
       <head>
-        {/* The kit adds a pause button to every looping card and diagram; Loren asked for none. */}
-        <style>{'.loop-pause{display:none!important}'}</style>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap"
-          rel="stylesheet"
-        />
-        {STYLESHEETS.map((file) => (
-          <link key={file} rel="stylesheet" href={asset(file)} />
-        ))}
-        <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
-        <link rel="stylesheet" href={asset('diagrams/diagram.css')} />
+        <link rel="stylesheet" href={`${BASE}/assets/motion/motion.css`} />
         <script dangerouslySetInnerHTML={{ __html: ENTER }} />
-        <script src={asset('backgrounds/backgrounds.js')} />
-        <script dangerouslySetInnerHTML={{ __html: MOMENTS }} />
-        <link rel="modulepreload" href={asset('moments/moments.js')} />
-        <link rel="modulepreload" href={asset('moments/lib.js')} />
-        <link rel="modulepreload" href={asset('moments/word-highlight/moment.js')} />
-        <style dangerouslySetInnerHTML={{ __html: readContent('page.css') }} />
       </head>
-      <body suppressHydrationWarning>
+      <body className="bg-fondo font-sans text-texto antialiased">
         {children}
-        <script type="module" src={asset('system.js')} />
-        <script type="module" src={asset('motion/motion.js')} />
-        <script type="module" src={asset('layout/layout.js')} />
-        <script type="module" src={asset('diagrams/mount.js')} />
+        <KitMotion />
       </body>
     </html>
   );
