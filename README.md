@@ -8,7 +8,8 @@ No tiene servidor ni llamadas a API propias; solo enlaza a la app real y al repo
 
 - Next.js 16 (App Router, `output: 'export'`)
 - TypeScript
-- Diseño con el kit de la skill `design-taste-frontend` (CSS y scripts en `public/assets/`, markup en `content/`); ver `AGENTS.md` y `docs/decisions/0002-taste-kit-html-partials.md`
+- Tailwind CSS 3
+- Solo la capa de movimiento del kit taste (`public/assets/motion/`); el diseño sigue el molde de la landing del Anotador de truco, ver `AGENTS.md`
 
 ## Desarrollo local
 
